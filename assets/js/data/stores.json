@@ -1,0 +1,72 @@
+[
+  {
+    "id": "grand-indonesia",
+    "name": "HOKA Grand Indonesia",
+    "city": "Jakarta Pusat",
+    "lat": -6.1950,
+    "lng": 106.8196,
+    "hours": { "open": "10:00", "close": "22:00" },
+    "address": "Grand Indonesia West Mall Lt. 2, Jl. M.H. Thamrin No.1, Jakarta Pusat (sample)",
+    "phone": "+62-21-555-0101 (sample)"
+  },
+  {
+    "id": "plaza-senayan",
+    "name": "HOKA Plaza Senayan",
+    "city": "Jakarta Selatan",
+    "lat": -6.2254,
+    "lng": 106.7996,
+    "hours": { "open": "10:00", "close": "22:00" },
+    "address": "Plaza Senayan Lt. 3, Jl. Asia Afrika No.8, Jakarta Selatan (sample)",
+    "phone": "+62-21-555-0102 (sample)"
+  },
+  {
+    "id": "pondok-indah",
+    "name": "HOKA Pondok Indah Mall",
+    "city": "Jakarta Selatan",
+    "lat": -6.2660,
+    "lng": 106.7836,
+    "hours": { "open": "10:00", "close": "22:00" },
+    "address": "Pondok Indah Mall 2 Lt. 2, Jl. Metro Pondok Indah, Jakarta Selatan (sample)",
+    "phone": "+62-21-555-0103 (sample)"
+  },
+  {
+    "id": "margo-city",
+    "name": "HOKA Margo City Depok",
+    "city": "Depok",
+    "lat": -6.3704,
+    "lng": 106.8342,
+    "hours": { "open": "10:00", "close": "22:00" },
+    "address": "Margo City Mall Ground Floor, Jl. Margonda Raya No.358, Depok (sample)",
+    "phone": "+62-21-555-0104 (sample)"
+  },
+  {
+    "id": "summarecon-bekasi",
+    "name": "HOKA Summarecon Mall Bekasi",
+    "city": "Bekasi",
+    "lat": -6.2262,
+    "lng": 106.9994,
+    "hours": { "open": "10:00", "close": "22:00" },
+    "address": "Summarecon Mall Bekasi Lt. 1, Jl. Boulevard Ahmad Yani, Bekasi (sample)",
+    "phone": "+62-21-555-0105 (sample)"
+  },
+  {
+    "id": "paris-van-java",
+    "name": "HOKA Paris Van Java",
+    "city": "Bandung",
+    "lat": -6.8895,
+    "lng": 107.5960,
+    "hours": { "open": "10:00", "close": "22:00" },
+    "address": "Paris Van Java Resort Lifestyle Place, Jl. Sukajadi No.131-139, Bandung (sample)",
+    "phone": "+62-22-555-0106 (sample)"
+  },
+  {
+    "id": "resinda-karawang",
+    "name": "HOKA Resinda Park Mall",
+    "city": "Karawang",
+    "lat": -6.3048,
+    "lng": 107.2892,
+    "hours": { "open": "10:00", "close": "21:30" },
+    "address": "Resinda Park Mall Lt. 1, Jl. Resinda Raya No.2, Karawang (sample)",
+    "phone": "+62-267-555-0107 (sample)"
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "id": "kb-shipping-1",
+    "category": "shipping",
+    "title": "Shipping Rates & Delivery Time",
+    "tags": ["shipping", "delivery", "ongkir", "kirim", "pengiriman", "free shipping"],
+    "content": "Standard delivery across Jabodetabek and Bandung takes 1–3 business days; outer Java takes 3–6 business days. Standard shipping fee is Rp 35.000. Signed-in members and Flyer-tier members enjoy free shipping, and guest orders over Rp 2.500.000 also ship free."
+  },
+  {
+    "id": "kb-shipping-2",
+    "category": "shipping",
+    "title": "Order Tracking & Status Stages",
+    "tags": ["track", "order", "lacak", "pesanan", "status"],
+    "content": "You can track your order in Account → Orders using your HK-##### order ID. Delivery orders progress through Paid → Packed → Shipped → Delivered. Store pick-up (BOPIS) orders progress through Paid → Ready for pick-up → Collected."
+  },
+  {
+    "id": "kb-bopis-1",
+    "category": "stores",
+    "title": "Buy Online, Pick Up In Store (BOPIS) & Reservations",
+    "tags": ["bopis", "reserve", "reservasi", "pickup", "pick up", "ambil", "toko", "stock", "stok"],
+    "content": "Check real-time sample store stock by US size directly on any product page. You can Reserve a pair for free (held for 24 hours with a QR code) or choose Pay online & pick up to collect in about 2 hours with QR verification."
+  },
+  {
+    "id": "kb-bopis-2",
+    "category": "stores",
+    "title": "Reservation Expiry & Cancellation",
+    "tags": ["expire", "expired", "cancel", "batal", "24h", "reservation"],
+    "content": "Free store reservations expire automatically after 24 hours if not collected. You can cancel a reservation anytime from the product page or Account → Reservations to immediately release the hold."
+  },
+  {
+    "id": "kb-returns-1",
+    "category": "returns",
+    "title": "30-Day Trial Guarantee",
+    "tags": ["30-day", "guarantee", "return", "retur", "tukar", "exchange", "garansi"],
+    "content": "Under our sample 30-day trial policy, footwear purchased online can be returned or exchanged within 30 days of delivery if clean and with original packaging. Start a return from Account or contact customer support."
+  },
+  {
+    "id": "kb-returns-2",
+    "category": "returns",
+    "title": "Order Cancellation & Refunds",
+    "tags": ["cancel", "refund", "batal", "uang kembali"],
+    "content": "Orders can be cancelled before packing begins. Refunds for QRIS, e-wallets, and Virtual Accounts typically return within 3–5 business days in this prototype policy."
+  },
+  {
+    "id": "kb-pay-1",
+    "category": "payments",
+    "title": "Supported Payment Methods",
+    "tags": ["payment", "pay", "bayar", "qris", "gopay", "ovo", "dana", "shopeepay", "kredivo", "akulaku", "va", "card"],
+    "content": "We accept QRIS (instant, zero fee), GoPay, OVO, DANA, ShopeePay, Kredivo/Akulaku PayLater (3, 6, or 12 months with 0% promo over Rp 2.000.000), Credit/Debit Cards (Visa, Mastercard, JCB), Virtual Accounts (BCA, Mandiri, BNI, BRI, Permata), and Pay at Store for pick-up orders."
+  },
+  {
+    "id": "kb-pay-2",
+    "category": "payments",
+    "title": "Payment Failed or Declined",
+    "tags": ["failed", "gagal", "error", "retry", "payment"],
+    "content": "If a payment attempt fails, your cart items remain saved. You can immediately retry or switch to QRIS, e-wallet, Virtual Account, or Pay at Store."
+  },
+  {
+    "id": "kb-size-1",
+    "category": "sizing",
+    "title": "HOKA Sizing Guide & US to EU/CM",
+    "tags": ["size", "sizing", "ukuran", "fit", "cm", "eu", "us"],
+    "content": "HOKA Indonesia displays US sizes 7 through 12 (including half sizes). Rough guide: US 7 ≈ EU 40 (25 cm), US 8 ≈ EU 41 1/3 (26 cm), US 9 ≈ EU 42 2/3 (27 cm), US 10 ≈ EU 44 (28 cm), US 11 ≈ EU 45 1/3 (29 cm). Most runners find Clifton and Bondi true to size."
+  },
+  {
+    "id": "kb-size-2",
+    "category": "sizing",
+    "title": "Wide Fit vs Regular Fit",
+    "tags": ["wide", "lebar", "narrow", "sempit", "fit", "width"],
+    "content": "If you have wider forefeet or experience snugness in the midfoot, choose the Wide width option available on Bondi 9, Clifton 11, Mach 6, Arahi 7, Rincon 4, Speedgoat 6, Challenger 7, Gaviota 5, and Kaha 2 Low."
+  },
+  {
+    "id": "kb-size-3",
+    "category": "sizing",
+    "title": "Cushioning & Support Types",
+    "tags": ["cushion", "plush", "responsive", "stable", "neutral", "overpronation", "empuk"],
+    "content": "Max-plush shoes like Bondi 9 and Skyward X prioritize soft impact protection. Balanced shoes like Clifton 11 suit everyday miles. Responsive shoes like Mach 6 and Rincon 4 feel snappy for speed. Arahi 7 and Gaviota 5 add stability guidance for overpronation."
+  },
+  {
+    "id": "kb-stores-1",
+    "category": "stores",
+    "title": "Store Locations & Opening Hours",
+    "tags": ["store", "toko", "lokasi", "jakarta", "bandung", "depok", "bekasi", "karawang", "hours", "jam buka"],
+    "content": "Sample HOKA Indonesia stores operate in Jakarta Pusat (Grand Indonesia), Jakarta Selatan (Plaza Senayan, Pondok Indah Mall), Depok (Margo City), Bekasi (Summarecon Mall Bekasi), Bandung (Paris Van Java), and Karawang (Resinda Park Mall). Most stores open 10:00–22:00 WIB (Resinda closes 21:30 WIB)."
+  },
+  {
+    "id": "kb-rewards-1",
+    "category": "rewards",
+    "title": "How to Earn Smart Store Points",
+    "tags": ["points", "poin", "rewards", "earn", "review", "badge"],
+    "content": "Earn 30 pts for a verified shoe review (+20 pts for adding photos, +25 pts bonus on your very first review), 20 pts for preference onboarding, 10 pts for completing the Shoe Finder, and 1 pt per Rp 20.000 spent at checkout."
+  },
+  {
+    "id": "kb-rewards-2",
+    "category": "rewards",
+    "title": "Membership Tiers & Perks",
+    "tags": ["tier", "starter", "pacer", "flyer", "free shipping", "member"],
+    "content": "Tiers are Starter (0–99 pts), Pacer (100–299 pts), and Flyer (300+ pts). Flyer members unlock an always-free shipping perk across all orders."
+  },
+  {
+    "id": "kb-rewards-3",
+    "category": "rewards",
+    "title": "Redeeming Points for Vouchers",
+    "tags": ["redeem", "tukar", "voucher", "diskon", "discount"],
+    "content": "Redeem points on the Rewards page: 100 pts = Rp 25.000 off, 150 pts = Free Shipping voucher, 250 pts = Rp 75.000 off. Each redemption issues a single-use HOKA-XXXXXX voucher code you can apply in Cart or Checkout."
+  },
+  {
+    "id": "kb-reviews-1",
+    "category": "reviews",
+    "title": "Verified Buyer Reviews Policy",
+    "tags": ["review", "ulasan", "verified", "beli", "rate"],
+    "content": "Only signed-in members with a Delivered or Collected order for a shoe can submit a verified review for that shoe. Reviews include sizing feedback (Runs small / True to size / Runs large), comfort scores, and optional photos."
+  },
+  {
+    "id": "kb-promo-1",
+    "category": "promo",
+    "title": "Year-End Sale Promotion",
+    "tags": ["promo", "sale", "diskon", "year-end", "year end"],
+    "content": "During our Year-End Sale (1–31 December 2026), selected favorites like Bondi 9, Clifton 11, and Challenger 7 feature up to 20% sample markdowns, plus 0% Kredivo/Akulaku PayLater promos on orders above Rp 2.000.000."
+  },
+  {
+    "id": "kb-finder-1",
+    "category": "features",
+    "title": "Shoe Finder Quiz & Compare Tool",
+    "tags": ["finder", "quiz", "compare", "banding", "rekomendasi"],
+    "content": "Not sure which shoe fits? Take the 5-question Shoe Finder quiz to get ranked matches with size availability, or tick up to 3 shoes in Shop to compare price, weight, cushioning, response, and an AI verdict side by side."
+  },
+  {
+    "id": "kb-privacy-1",
+    "category": "privacy",
+    "title": "Personalization & Data Reset",
+    "tags": ["privacy", "data", "reset", "personalization", "location", "gps"],
+    "content": "All prototype state lives locally in your browser's localStorage. Geolocation is requested only when you click 'Use my location'. You can clear learned traits or reset all data anytime under Account."
+  },
+  {
+    "id": "kb-gym-1",
+    "category": "products",
+    "title": "Best HOKA Shoes for Gym & Training",
+    "tags": ["gym", "training", "workout", "fitness", "latihan"],
+    "content": "For gym workouts, studio classes, and treadmill sessions, Kawana 2 (grounded lateral stability), Solimar (lightweight durable outsole), and Transport (commute + light training) are our top sample picks."
+  },
+  {
+    "id": "kb-trail-1",
+    "category": "products",
+    "title": "Trail & Hiking Shoes",
+    "tags": ["trail", "hiking", "gunung", "lari trail", "outdoor"],
+    "content": "Speedgoat 6 is built for technical trails with aggressive grip. Challenger 7 bridges road and light gravel trails. Kaha 2 Low GTX offers sturdy support for day hikes."
+  },
+  {
+    "id": "kb-care-1",
+    "category": "care",
+    "title": "Cleaning & Shoe Care",
+    "tags": ["clean", "wash", "cuci", "care", "rawat"],
+    "content": "Remove insoles and clean uppers gently with cold water, mild soap, and a soft brush. Air dry away from direct heat or sunlight; never machine-wash or tumble-dry HOKA foam midsoles."
+  },
+  {
+    "id": "kb-contact-1",
+    "category": "contact",
+    "title": "Customer Support & Human Handoff",
+    "tags": ["contact", "human", "person", "agent", "whatsapp", "email", "cs"],
+    "content": "Need human assistance? Click 'Talk to a person' in the chat assistant to generate a pre-filled WhatsApp or email handoff summary. Note: this is an unofficial student concept prototype with placeholder contact details."
+  },
+  {
+    "id": "kb-disclaimer-1",
+    "category": "about",
+    "title": "About This Concept Prototype",
+    "tags": ["unofficial", "prototype", "student", "binus", "about", "disclaimer"],
+    "content": "HOKA Indonesia – Smart Store is an unofficial student concept prototype created by Group 2 (LB81, Creativepreneurship, Binus University Bandung) for Commercializing Emerging Technology. All stock, reviews, stores, and prices are sample data."
+  },
+  {
+    "id": "kb-voucher-1",
+    "category": "payments",
+    "title": "Using Voucher Codes",
+    "tags": ["voucher", "code", "kode", "promo", "apply"],
+    "content": "Enter your redeemed HOKA-XXXXXX voucher code in the Cart or Checkout summary box. Each redeemed voucher is valid for one completed order."
+  }
+]

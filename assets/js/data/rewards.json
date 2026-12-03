@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "reviewBase": 30,
+    "reviewPhotoBonus": 20,
+    "firstReviewBonus": 25,
+    "onboardingOnce": 20,
+    "finderOnce": 10,
+    "purchaseIdrPerPoint": 20000
+  },
+  "tiers": [
+    { "id": "starter", "name": "Starter", "minPoints": 0, "perk": "Earn points on reviews, profile & orders" },
+    { "id": "pacer", "name": "Pacer", "minPoints": 100, "perk": "Early access to Year-End Sale alerts" },
+    { "id": "flyer", "name": "Flyer", "minPoints": 300, "perk": "Always-free shipping on all orders" }
+  ],
+  "badges": [
+    { "id": "first-steps", "name": "First Steps", "desc": "Submit your first verified shoe review", "icon": "star" },
+    { "id": "fit-guru", "name": "Fit Guru", "desc": "Submit 3 reviews with fit feedback", "icon": "ruler" },
+    { "id": "photo-pro", "name": "Photo Pro", "desc": "Share photos on 3 verified reviews", "icon": "camera" },
+    { "id": "profile-pro", "name": "Profile Pro", "desc": "Complete your running preference onboarding", "icon": "sliders" },
+    { "id": "finder", "name": "Finder", "desc": "Complete the 5-step Shoe Finder quiz", "icon": "compass" },
+    { "id": "stock-scout", "name": "Stock Scout", "desc": "Reserve a pair in-store for pick-up", "icon": "pin" },
+    { "id": "trailblazer", "name": "Trailblazer", "desc": "Review any Trail or Hiking shoe", "icon": "mountain" },
+    { "id": "loyal-laces", "name": "Loyal Laces", "desc": "Complete 2 purchases in Smart Store", "icon": "bag" }
+  ],
+  "redeemCatalog": [
+    { "id": "v-25k", "title": "Rp 25.000 Off Voucher", "cost": 100, "type": "discount", "amount": 25000, "desc": "Applies Rp 25.000 discount on any footwear order." },
+    { "id": "v-ship", "title": "Free Shipping Voucher", "cost": 150, "type": "shipping", "amount": 35000, "desc": "Waives standard delivery shipping fee once." },
+    { "id": "v-75k", "title": "Rp 75.000 Off Voucher", "cost": 250, "type": "discount", "amount": 75000, "desc": "Applies Rp 75.000 discount on any order." }
+  ]
+}

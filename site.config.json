@@ -1,0 +1,38 @@
+{
+  "siteName": "HOKA Indonesia – Smart Store",
+  "promo": {
+    "title": "Year-End Sale",
+    "badge": "YEAR-END SALE UP TO 30% OFF + FREE SHIPPING FOR MEMBERS",
+    "dates": "1 – 31 December 2026",
+    "cta": "Shop Year-End Sale"
+  },
+  "contact": {
+    "whatsappNumber": "6281200000000",
+    "whatsappIsPlaceholder": true,
+    "supportEmail": "support-concept@example.edu"
+  },
+  "shipping": {
+    "freeShippingThreshold": 2500000,
+    "standardFee": 35000,
+    "memberFreeShipping": true
+  },
+  "defaultArea": {
+    "name": "Jakarta Pusat",
+    "lat": -6.1754,
+    "lng": 106.8272
+  },
+  "areas": [
+    { "name": "Jakarta Pusat", "lat": -6.1754, "lng": 106.8272 },
+    { "name": "Jakarta Selatan", "lat": -6.2615, "lng": 106.8106 },
+    { "name": "Depok", "lat": -6.4025, "lng": 106.7942 },
+    { "name": "Bekasi", "lat": -6.2383, "lng": 106.9756 },
+    { "name": "Karawang", "lat": -6.3227, "lng": 107.3376 },
+    { "name": "Bandung", "lat": -6.9175, "lng": 107.6191 }
+  ],
+  "disclaimer": "Unofficial student concept prototype for a university course. Not affiliated with HOKA or Deckers. Products, stock, reviews and stores are sample data.",
+  "features": {
+    "enableAdmin": true,
+    "enableI18n": true,
+    "enableNlSearch": true
+  }
+}

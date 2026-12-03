@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOKA Indonesia – Smart Store Prototype</title>
+<style>
+:root{--bg:#fff;--tx:#10161d;--mu:#5a6573;--cd:#f3f5f7;--bd:#d9dee4;--bl:#0077c0;--ink:#0b3a5a;--ne:#e4ff00;--ok:#14803c;--wa:#b45309;--bad:#b42318;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141b;--tx:#eef2f6;--mu:#9aa6b4;--cd:#17202a;--bd:#2a3644;--ink:#082a42;--ok:#4ade80;--wa:#fbbf24;--bad:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e141b;--tx:#eef2f6;--mu:#9aa6b4;--cd:#17202a;--bd:#2a3644;--ink:#082a42;--ok:#4ade80;--wa:#fbbf24;--bad:#f87171;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--ne);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
+.pro{background:#1d2433;color:#fff;text-align:center;padding:8px;font-size:13px}.pro b{text-decoration:underline}
+header{background:var(--bl);color:#fff;display:flex;gap:18px;align-items:center;padding:14px 4vw;flex-wrap:wrap}
+.logo{font:900 italic 34px/1 Impact,"Arial Black",sans-serif;letter-spacing:-1px}
+nav{display:flex;gap:16px;font-weight:600}nav a{color:#fff;text-decoration:none}
+.sr{margin-left:auto;display:flex;border:1px solid #fff;background:rgba(255,255,255,.08);min-width:260px;flex:0 1 340px}
+.sr input{flex:1;background:none;border:0;color:#fff;padding:10px;font:inherit;min-width:0}.sr input::placeholder{color:#e6f3fb}
+.sr button{background:none;border:0;color:#fff;padding:0 10px;font-size:18px}
+.hero{background:linear-gradient(120deg,#0b1f2e,#0b3a5a 60%,#0077c0);color:#fff;padding:7vh 4vw}
+.hero h1{margin:0;font:900 italic clamp(48px,10vw,120px)/.88 Impact,"Arial Black",sans-serif;color:var(--ne);text-transform:uppercase}
+.hero p{max-width:46ch;font-size:18px}.hero small{font-weight:700;font-size:20px}
+.btn{background:var(--bl);color:#fff;border:0;padding:11px 18px;font-weight:700;border-radius:2px}
+.btn.alt{background:none;border:2px solid currentColor;color:var(--bl)}.hero .btn.alt{color:#fff}
+.btn.neon{background:var(--ne);color:#10161d}
+section{padding:36px 4vw}h2{font-size:28px;margin:0 0 6px}.mu{color:var(--mu)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}
+.feat a{display:block;border:1px solid var(--bd);border-left:5px solid var(--bl);padding:12px;text-decoration:none;color:inherit;background:var(--cd)}
+.feat b{display:block}.feat small{color:var(--mu);display:block;margin:2px 0 6px}
+.tag{display:inline-block;font-size:11px;font-weight:700;background:var(--ink);color:#fff;padding:2px 7px;border-radius:9px;margin:2px 3px 0 0}
+.fit{background:var(--ink);color:#fff;padding:18px 4vw;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--bd);background:var(--bg);padding:6px 12px;border-radius:20px;font-size:13px}
+.chip[aria-pressed=true]{background:var(--bl);color:#fff;border-color:var(--bl)}
+.fit .chip{background:none;color:#fff;border-color:#7fb4d6}.fit .chip[aria-pressed=true]{background:var(--ne);color:#10161d}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:16px}
+.card{background:var(--cd);display:flex;flex-direction:column}
+.card .im{padding:18px;cursor:pointer;position:relative}.card .bd{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column;gap:3px}
+.bs{color:#b34100;font-weight:700;font-size:13px}.pr s{color:var(--bad);margin-right:6px}
+.ai{position:absolute;top:10px;right:10px;background:var(--ne);color:#10161d;font-weight:800;font-size:12px;padding:3px 8px;border-radius:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:8px}
+.cmp{display:flex;gap:6px;align-items:center;font-size:13px}
+.ov{position:fixed;inset:0;background:rgba(5,12,20,.7);display:none;z-index:50;overflow:auto;padding:3vh 3vw}.ov.on{display:block}
+.md{background:var(--bg);max-width:1000px;margin:0 auto;padding:22px;position:relative;border-top:6px solid var(--bl)}
+.x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:760px){.two{grid-template-columns:1fr}.sr{margin-left:0;flex-basis:100%}}
+.sz{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.sz button{background:var(--bg);border:1px solid var(--bd);padding:8px 0}
+.sz button[aria-pressed=true]{border:2px solid var(--bl);background:var(--cd);font-weight:700}
+.box{border:1px solid var(--bd);padding:14px;margin-top:14px;background:var(--cd)}
+.st{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.in{color:var(--ok);font-weight:700}.lo{color:var(--wa);font-weight:700}.no{color:var(--bad);font-weight:700}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--bl)}
+.br{display:flex;gap:10px;align-items:center;font-size:13px;margin:4px 0}.br span:first-child{width:92px}
+.vb{color:var(--ok);font-size:12px;font-weight:700}
+.gen{border:2px dashed var(--bl);padding:12px;margin:10px 0;background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}td.w{background:rgba(228,255,0,.28);font-weight:700}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) td.w{background:rgba(228,255,0,.16)}}
+.tray{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px;display:none;gap:12px;align-items:center;z-index:40}.tray.on{display:flex}
+.pm{display:flex;gap:10px;align-items:center;border:1px solid var(--bd);padding:10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.pm:has(input:checked){border:2px solid var(--bl);background:var(--cd)}.pm small{display:block;color:var(--mu)}.pm em{margin-left:auto;font-style:normal;font-size:11px;background:var(--ne);color:#10161d;padding:2px 6px;font-weight:700}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;background:#10161d;color:#fff;border:0;border-radius:30px;padding:14px 20px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.chat{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));height:min(520px,70vh);background:var(--bg);border:1px solid var(--bd);display:none;flex-direction:column;z-index:46;box-shadow:0 8px 30px rgba(0,0,0,.4)}.chat.on{display:flex}
+.chat h3{margin:0;background:var(--bl);color:#fff;padding:10px 14px;font-size:15px;display:flex;justify-content:space-between}
+#log{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.m{padding:8px 11px;max-width:86%;border-radius:12px;background:var(--cd)}.m.u{align-self:flex-end;background:var(--bl);color:#fff}
+.qr{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px}.cin{display:flex;border-top:1px solid var(--bd)}.cin input{flex:1;border:0;padding:12px;background:var(--bg);color:var(--tx);font:inherit;min-width:0}.cin button{border:0;background:none;padding:0 12px;font-size:18px}
+footer{background:#1d2433;color:#cfd6df;padding:26px 4vw;font-size:13px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="pro">YEAR END SALE UP TO 50% + FREE SHIPPING <b>SHOP NOW!</b> · Prototype with sample data</div>
+<header><span class="logo">HOKA</span><nav><a href="#shop">New</a><a href="#shop">Women</a><a href="#shop">Men</a><a href="#shop">Kids</a><a href="#shop">Apparel</a><a href="#shop">Sale</a></nav>
+<div class="sr"><input id="q" placeholder="Search or say “plush shoes for long runs”" aria-label="Search"><button id="mic" title="Voice search" aria-label="Voice search">🎤</button><button id="go" aria-label="Search">🔍</button></div></header>
+<div class="hero"><h1>Black Friday<br>Deals</h1><p>Find your fit faster: check store stock, pick up today, compare shoes and chat with an assistant that gets to the point.</p><small>26 – 30 November 2026</small><br><br><a href="#shop"><button class="btn neon">Shop men’s running</button></a> <button class="btn alt" onclick="chatOpen(1)">Ask HOKA Assistant</button></div>
+<section id="feat"><h2>5 smart upgrades, one per customer problem</h2><p class="mu">Built with generative AI, AI recommendation, voice search and live inventory.</p>
+<div class="feat">
+<a href="#shop" onclick="openP('clifton11')"><b>1. Stock &amp; Pick Up</b><small>Live store stock by size, reserve or pay online and collect with a QR code.</small><span class="tag">Real-time inventory</span><span class="tag">QR pickup</span></a>
+<a href="#shop" onclick="openP('clifton11')"><b>2. Verified Reviews</b><small>Ratings, fit feedback and comfort scores, summarised by AI.</small><span class="tag">Generative AI</span></a>
+<a href="#shop" onclick="openCo([P[1]])"><b>3. More ways to pay</b><small>QRIS, e-wallets, PayLater, cards, VA or pay at store.</small><span class="tag">QRIS</span><span class="tag">AI payment tips</span></a>
+<a href="#shop"><b>4. Compare &amp; Fit Finder</b><small>Pick up to 3 shoes. See cushioning, weight, price and an AI match score.</small><span class="tag">AI recommendation</span></a>
+<a href="#" onclick="chatOpen(1);return false"><b>5. Helpful assistant</b><small>One-tap answers, free text and voice. No menus to dig through.</small><span class="tag">AI chatbot</span><span class="tag">Voice search</span></a></div></section>
+<div class="fit"><b>AI Fit Finder:</b><span>Cushion feel</span><span id="fc"></span><span>Use</span><span id="fu"></span><button class="chip" onclick="pref={};q='';$('#q').value='';draw()">Reset</button></div>
+<section id="shop"><h2>Men’s Everyday Running <span class="mu" id="cnt"></span></h2><div id="note" class="mu"></div><div class="grid" id="grid"></div></section>
+<footer>Help · Contact Us · FAQs · Return Policy · About Us · Sizing Guide · Store Locator<br>Unofficial concept prototype for a UX case study. Product specs, ratings, stores and stock are sample data. Prices for Bondi 9 and Clifton 11 follow the current site.</footer>
+<div class="tray" id="tray"><span id="tt"></span><button class="btn neon" onclick="openCmp()">Compare</button><button class="chip" onclick="sel=[];draw()">Clear</button></div>
+<div class="ov" id="ov"><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
+<button class="fab" onclick="chatOpen()">💬 Ask HOKA</button>
+<div class="chat" id="chat"><h3><span>HOKA Assistant</span><button class="x" style="position:static;font-size:20px;color:#fff" onclick="chatOpen(0)" aria-label="Close chat">×</button></h3><div id="log"></div><div class="qr" id="qr"></div><div class="cin"><input id="ci" placeholder="Type or tap the mic" aria-label="Message"><button id="cm" aria-label="Voice">🎤</button><button id="cs" aria-label="Send">➤</button></div></div>
+<script>
+const $=s=>document.querySelector(s),R=n=>"Rp "+n.toLocaleString("id-ID"),esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const P=[
+{id:"bondi9",n:"Bondi 9",p:2239200,o:2799000,c:"#2b3a67",cu:5,rs:2,w:290,s:"Neutral",t:"plush daily recovery cushion walking comfort",u:"Daily, recovery",r:4.7,v:312},
+{id:"clifton11",n:"Clifton 11",p:2079200,o:2599000,c:"#7b8088",cu:4,rs:3,w:250,s:"Neutral",t:"balanced daily everyday light walking",u:"Daily, easy miles",r:4.6,v:486},
+{id:"mach6",n:"Mach 6",p:2199000,c:"#1b9bd7",cu:3,rs:5,w:235,s:"Neutral",t:"responsive fast tempo speed light",u:"Tempo, speed",r:4.5,v:204},
+{id:"skywardx",n:"Skyward X",p:2999000,c:"#111",cu:5,rs:4,w:310,s:"Neutral",t:"plush long distance marathon cushion",u:"Long runs",r:4.6,v:158},
+{id:"arahi7",n:"Arahi 7",p:2399000,c:"#c0392b",cu:3,rs:3,w:280,s:"Stable",t:"stable support balanced daily overpronation",u:"Daily, stability",r:4.4,v:177},
+{id:"rincon4",n:"Rincon 4",p:1899000,c:"#e4ff00",cu:2,rs:5,w:215,s:"Neutral",t:"responsive fast light tempo race budget cheap",u:"Tempo, light daily",r:4.5,v:263}];
+const CL={5:"Max plush",4:"Plush",3:"Balanced",2:"Firm"},RL={5:"Very snappy",4:"Snappy",3:"Balanced",2:"Soft"};
+const ST=[["Grand Indonesia","1.8 km"],["Plaza Senayan","3.2 km"],["Pondok Indah Mall","9.4 km"],["Summarecon Serpong","24 km"]],SZ=[7,7.5,8,8.5,9,9.5,10,10.5,11,12];
+let sel=[],pref={},q="",cur=null,size=null;
+const shoe=c=>`<svg viewBox="0 0 120 60" role="img" aria-label="Shoe"><path d="M6 40c0-6 6-8 14-10l14-14c4-3 8-2 10 2l4 6 22 8c14 4 38 6 44 14v6H6z" fill="${c}"/><rect x="5" y="45" width="110" height="11" rx="5.5" fill="#fff" stroke="#b8c0c9"/></svg>`;
+const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
+function match(p){let s=50;if(pref.c)s+=pref.c=="plush"?p.cu*7:pref.c=="fast"?p.rs*7:(10-Math.abs(p.cu-p.rs)*3)*3.5;if(pref.u&&p.t.includes(pref.u))s+=14;
+ q.toLowerCase().split(/\s+/).forEach(w=>{if(w.length>2&&p.t.includes(w))s+=6});return Math.min(99,Math.round(s))}
+function stock(id,sz,i){const v=(Math.round(sz*2)*3+i*5+id.length)%7;return v<2?0:v<4?2:v+3}
+function draw(){const ws=q.toLowerCase().split(/\s+/).filter(w=>w.length>2),act=ws.length||pref.c||pref.u;
+ let L=P.filter(p=>!ws.length||ws.some(w=>(p.n+" "+p.t).toLowerCase().includes(w)));$("#note").textContent=ws.length&&!L.length?"No exact match, showing all shoes.":"";if(!L.length)L=P.slice();
+ if(act)L=L.slice().sort((a,b)=>match(b)-match(a));$("#cnt").textContent="("+L.length+")";
+ $("#fc").innerHTML=[["plush","Plush"],["balanced","Balanced"],["fast","Responsive"]].map(([k,l])=>`<button class="chip" aria-pressed="${pref.c==k}" onclick="pref.c=pref.c=='${k}'?0:'${k}';draw()">${l}</button>`).join(" ");
+ $("#fu").innerHTML=[["daily","Daily"],["long","Long runs"],["tempo","Tempo"],["stable","Stability"]].map(([k,l])=>`<button class="chip" aria-pressed="${pref.u==k}" onclick="pref.u=pref.u=='${k}'?0:'${k}';draw()">${l}</button>`).join(" ");
+ $("#grid").innerHTML=L.map(p=>`<div class="card"><div class="im" onclick="openP('${p.id}')">${act?`<span class="ai">AI match ${match(p)}%</span>`:""}${shoe(p.c)}</div><div class="bd"><span class="bs">Best Seller</span><b>Men’s ${p.n}</b><span class="pr">${p.o?`<s>${R(p.o)}</s>`:""}${R(p.p)}</span><span class="mu">${stars(p.r)} ${p.r} (${p.v} verified)</span><span class="mu">${p.u}</span>
+ <div class="row"><button class="btn" onclick="openP('${p.id}')">View</button><label class="cmp"><input type="checkbox" ${sel.includes(p.id)?"checked":""} onchange="tg('${p.id}',this.checked)"> Compare</label></div></div></div>`).join("");
+ $("#tray").classList.toggle("on",sel.length>0);$("#tt").textContent=sel.length+" selected (max 3)"}
+function tg(id,on){if(on){if(sel.length>=3){alert("You can compare up to 3 shoes.");draw();return}sel.push(id)}else sel=sel.filter(x=>x!=id);draw()}
+function modal(h){$("#md").innerHTML=`<button class="x" onclick="closeM()" aria-label="Close">×</button>`+h;$("#ov").classList.add("on")}
+function closeM(){$("#ov").classList.remove("on")}
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeM()});
+function openP(id){cur=P.find(p=>p.id==id);size=null;const p=cur;
+ modal(`<div class="two"><div><div style="background:var(--cd);padding:30px">${shoe(p.c)}</div><div class="box"><b>Feel</b><div class="br"><span>Cushioning</span><div class="bar"><i style="width:${p.cu*20}%"></i></div><span>${CL[p.cu]}</span></div><div class="br"><span>Response</span><div class="bar"><i style="width:${p.rs*20}%"></i></div><span>${RL[p.rs]}</span></div></div></div>
+ <div><div class="mu">MEN’S | ${p.n.toUpperCase()}</div><h2>${p.n}</h2><b>${p.o?`<s class="no">${R(p.o)}</s> `:""}${R(p.p)}</b><p class="mu">${p.u}. ${p.s} support, about ${p.w} g.</p>
+ <b>Size in US</b><div class="sz" id="szb">${SZ.map(s=>`<button aria-pressed="false" onclick="pick(${s})">${s}</button>`).join("")}</div>
+ <button class="btn" style="width:100%" onclick="openCo([cur])">Add to basket</button>
+ <div class="box" id="stk"><b>📍 Check store stock &amp; pick up</b><p class="mu">Choose a size to see live stock near you.</p></div></div></div>
+ <h2 style="margin-top:26px" id="rev">Verified reviews</h2><div id="rv"></div>`);rev();}
+function pick(s){size=s;document.querySelectorAll("#szb button").forEach(b=>b.setAttribute("aria-pressed",b.textContent==s));
+ $("#stk").innerHTML=`<b>📍 Stock for US ${s} near Jakarta</b>`+ST.map(([n,d],i)=>{const k=stock(cur.id,s,i);return `<div class="st"><span><b>HOKA ${n}</b><br><span class="mu">${d}</span></span><span class="${k?k<3?"lo":"in":"no"}">${k?k<3?"Only "+k+" left":"In stock":"Out of stock"}</span>${k?`<span><button class="btn alt" onclick="resv(${i},0)">Reserve</button> <button class="btn" onclick="openCo([cur],${i})">Pay online &amp; pick up</button></span>`:`<span class="mu">Ships to store in 2–3 days</span>`}</div>`}).join("")+`<p class="mu">Reservations are held for 24 hours.</p>`}
+function qrSvg(seed){let s="",h=seed.split("").reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);for(let y=0;y<11;y++)for(let x=0;x<11;x++){h=(h*1103515245+12345)>>>0;const f=(x<3&&y<3)||(x>7&&y<3)||(x<3&&y>7);if(f||(h>>16)%2)s+=`<rect x="${x*8}" y="${y*8}" width="8" height="8"/>`}return `<svg viewBox="0 0 88 88" width="130" fill="currentColor" role="img" aria-label="Pick-up QR code">${s}</svg>`}
+function resv(i,paid){const id="HK-"+(Math.abs(cur.id.length*7919+i*104729+Math.round(size*10))%90000+10000);
+ $("#stk").innerHTML=`<b class="in">✓ ${paid?"Paid. ":"Reserved. "}Ready for pick-up in about 2 hours</b><p>${cur.n}, US ${size} at HOKA ${ST[i][0]}. Order ${id}.<br>Show this QR code at the counter${paid?".":" and pay in store."}</p>${qrSvg(id)}<p><button class="btn alt" onclick="pick(${size})">Back to stores</button></p>`}
+const RV=[["Dewi A.","Jakarta","Runs small",5,"Size 8, 162 cm. Went half a size up and the cushioning is perfect for my daily 5K.",["small"]],["Rizky P.","Bandung","True to size",5,"True to size and very light. Comfortable from the first run, no break-in needed.",["true"]],["Hendra S.","Surabaya","Wide feet",4,"Regular width felt snug on my wide feet. The Wide option fixed it. Great for long walks too.",["wide"]],["Michael T.","Tangerang","True to size",5,"Bought for 10K weekend runs. Soft landing, stable enough, and the upper breathes well.",["true"]]];
+function rev(f){const p=cur,rows=RV.filter(r=>!f||r[5].includes(f)),tp=(k,l)=>`<button class="chip" aria-pressed="${f==k}" onclick="rev(${f==k?"":"'"+k+"'"})">${l}</button>`;
+ $("#rv").innerHTML=`<div class="two"><div><div style="font-size:34px;font-weight:800">${p.r} <span style="font-size:18px;color:var(--wa)">${stars(p.r)}</span></div><div class="mu">${p.v} verified buyers</div>${[74,18,5,2,1].map((x,i)=>`<div class="br"><span>${5-i} star</span><div class="bar"><i style="width:${x}%"></i></div><span>${x}%</span></div>`).join("")}</div>
+ <div><b>Sizing feedback</b>${[["Runs small",8],["True to size",82],["Runs large",10]].map(([l,x])=>`<div class="br"><span>${l}</span><div class="bar"><i style="width:${x}%"></i></div><span>${x}%</span></div>`).join("")}<b>Comfort</b>${[["Cushioning",p.cu*20-2],["Arch support",78],["Breathability",86],["Durability",80]].map(([l,x])=>`<div class="br"><span>${l}</span><div class="bar"><i style="width:${x}%"></i></div><span>${(x/20).toFixed(1)}/5</span></div>`).join("")}</div></div>
+ <div class="gen"><b>✨ AI summary</b> <span class="mu">(generated from ${p.v} verified reviews)</span><p style="margin:6px 0 0">Most runners say the ${p.n} fits true to size, with a few going up half a size. They praise the ${CL[p.cu].toLowerCase()} cushioning for ${p.u.toLowerCase()}. Runners with wide feet recommend the Wide width.</p></div>
+ <div>${tp("small","Runs small")} ${tp("true","True to size")} ${tp("wide","Wide feet")} ${f?`<button class="chip" onclick="rev()">All</button>`:""}</div>
+ ${rows.map(r=>`<div class="st" style="display:block"><b>${r[0]}</b> <span class="vb">✓ Verified buyer</span> <span class="mu">${r[1]} · ${r[2]}</span><div style="color:var(--wa)">${stars(r[3])}</div>${esc(r[4])}</div>`).join("")}`}
+function openCmp(){if(sel.length<2){alert("Pick at least 2 shoes to compare.");return}const L=sel.map(i=>P.find(p=>p.id==i)),mx=k=>Math.max(...L.map(p=>p[k])),mn=k=>Math.min(...L.map(p=>p[k]));
+ const row=(l,f,b)=>`<tr><th>${l}</th>${L.map(p=>`<td class="${b&&b(p)?"w":""}">${f(p)}</td>`).join("")}</tr>`;
+ modal(`<h2>Compare running shoes</h2><p class="mu">Highlighted cells are the best value in each row.</p><div style="overflow-x:auto"><table><tr><th></th>${L.map(p=>`<th>${shoe(p.c).replace("<svg",'<svg width="110"')}<br>${p.n}<br><button class="btn alt" onclick="openP('${p.id}')">View</button></th>`).join("")}</tr>
+ ${row("Price",p=>R(p.p),p=>p.p==mn("p"))}${row("Cushioning",p=>CL[p.cu]+" ("+p.cu+"/5)",p=>p.cu==mx("cu"))}${row("Response",p=>RL[p.rs]+" ("+p.rs+"/5)",p=>p.rs==mx("rs"))}${row("Weight (approx.)",p=>p.w+" g",p=>p.w==mn("w"))}${row("Support",p=>p.s)}${row("Best for",p=>p.u)}${row("Rating",p=>p.r+" ("+p.v+")",p=>p.r==mx("r"))}</table></div>
+ <div class="gen"><b>✨ AI verdict</b><p style="margin:6px 0 0">${L.map(p=>`Choose the ${p.n} if you want ${p.cu==mx("cu")?"the softest ride":p.rs==mx("rs")?"the snappiest feel":"a balanced daily trainer"}${p.p==mn("p")?" at the lowest price":""}.`).join(" ")}</p></div>`)}
+function openCo(items,store){const tot=items.reduce((a,p)=>a+p.p,0),M=[["QRIS","QRIS","Scan with any bank or e-wallet app","No fee"],["GoPay","e-wallet","Pay in the GoPay app"],["OVO","e-wallet","Pay in the OVO app"],["DANA","e-wallet","Pay in the DANA app"],["ShopeePay","e-wallet","Pay in the ShopeePay app"],["Kredivo / Akulaku","PayLater","Split into 3, 6 or 12 months","0% promo"],["Credit / debit card","Card","Visa, Mastercard, JCB"],["Virtual Account","Bank","BCA, Mandiri, BNI, BRI, Permata"]];if(store!=null)M.push(["Pay at store","In-store","Pay when you collect"]);
+ modal(`<h2>Checkout</h2><p>${items.map(p=>p.n).join(", ")} · <b>${R(tot)}</b>${store!=null?`<br><span class="mu">📍 Pick up at HOKA ${ST[store][0]}</span>`:""}</p>
+ <div class="gen"><b>✨ Smart tip:</b> QRIS is the fastest option and has no fee. Kredivo has a 0% promo for orders above Rp 2.000.000.</div>
+ <div role="radiogroup">${M.map((m,i)=>`<label class="pm"><input type="radio" name="pm" value="${m[0]}" ${i==0?"checked":""}><span><b>${m[0]}</b><small>${m[1]} · ${m[2]}</small></span>${m[3]?`<em>${m[3]}</em>`:""}</label>`).join("")}</div>
+ <button class="btn" style="width:100%;margin-top:10px" onclick="pay()">Pay ${R(tot)}</button>`)}
+function pay(){const m=document.querySelector("input[name=pm]:checked").value;$("#md").innerHTML=`<button class="x" onclick="closeM()" aria-label="Close">×</button><h2 class="in">✓ Order confirmed</h2><p>${m=="Pay at store"?"Pay at the store when you collect.":"Payment received via "+m+"."} We sent your receipt and pick-up details by email.</p><button class="btn" onclick="closeM()">Continue shopping</button>`}
+/* Chatbot + voice */
+const log=$("#log");function say(t,u){const d=document.createElement("div");d.className="m"+(u?" u":"");d.innerHTML=u?esc(t):t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function chips(a){$("#qr").innerHTML=a.map(x=>`<button class="chip" onclick="ask('${x}')">${x}</button>`).join("")}
+function chatOpen(v){const c=$("#chat");c.classList.toggle("on",v===undefined?!c.classList.contains("on"):!!v);if(c.classList.contains("on")&&!log.children.length){say("Hi! I can check store stock, compare shoes or explain payment options. What do you need?");chips(["Check store stock","Compare shoes","Payment options","Size help","Talk to a person"])}}
+function ask(t){say(t,1);const l=t.toLowerCase(),has=(...k)=>k.some(x=>l.includes(x));
+ setTimeout(()=>{if(has("stock","store","pick","bopis","available")){say("Open any shoe, choose your size, and I will show live stock at nearby stores. You can reserve or pay online and collect.");openP(cur?cur.id:"clifton11");chips(["Size help","Payment options"])}
+ else if(has("compare","vs","difference")){if(sel.length>1){say("Opening your comparison.");openCmp()}else say("Tick “Compare” on 2 or 3 shoes in the grid, then tap Compare. Want me to suggest a pair?");chips(["Suggest a pair","Payment options"])}
+ else if(has("suggest","recommend","best")){sel=["bondi9","clifton11"];draw();say("Bondi 9 (max plush) vs Clifton 11 (lighter, balanced) are a popular pair. I selected them for you.");chips(["Compare shoes"])}
+ else if(has("pay","qris","gopay","ovo","dana","card","va","kredivo","cicil","installment")){say("You can pay with QRIS, GoPay, OVO, DANA, ShopeePay, Kredivo/Akulaku PayLater, cards, Virtual Account, or at the store for pick-up orders.");chips(["Check store stock","Size help"])}
+ else if(has("size","fit","wide")){say("Most runners find HOKA true to size. If you have wide feet, choose the Wide width. Each product page shows fit feedback from verified buyers.");chips(["Check store stock","Compare shoes"])}
+ else if(has("track","order","delivery","shipping")){say("Share your order number (like HK-12345) and I will look it up. Free shipping applies during Black Friday.");chips(["Talk to a person"])}
+ else if(has("person","agent","human","help")){say("Connecting you to a HOKA advisor on WhatsApp. Average wait: 2 minutes.");chips(["Check store stock"])}
+ else if(has("plush","fast","cushion","tempo","long","stable")){q=t;draw();say("I sorted the shoes by AI match for “"+esc(t)+"”. Scroll to Men’s Everyday Running.");location.hash="shop";chips(["Compare shoes","Check store stock"])}
+ else{say("I did not catch that. Try one of these, or tell me what you run for, like “plush shoes for long runs”.");chips(["Check store stock","Compare shoes","Payment options","Talk to a person"])}},350)}
+$("#cs").onclick=()=>{const v=$("#ci").value.trim();if(v){$("#ci").value="";ask(v)}};$("#ci").onkeydown=e=>{if(e.key=="Enter")$("#cs").click()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(cb){if(!SR){alert("Voice input is not supported in this browser. Please type instead.");return}const r=new SR();r.lang="en-ID";r.onresult=e=>cb(e.results[0][0].transcript);r.onerror=()=>alert("Could not use the microphone. Check permission and try again.");r.start()}
+$("#mic").onclick=()=>listen(t=>{$("#q").value=t;q=t;draw();location.hash="shop"});$("#cm").onclick=()=>listen(t=>ask(t));
+$("#go").onclick=()=>{q=$("#q").value;draw();location.hash="shop"};$("#q").onkeydown=e=>{if(e.key=="Enter")$("#go").click()};
+draw();
+</script></body></html>
