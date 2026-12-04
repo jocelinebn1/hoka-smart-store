@@ -6,6 +6,7 @@ import { addToCart } from "../cart.js";
 import { openCartDrawer } from "../ui/cartDrawer.js";
 import { showToast } from "../ui/toast.js";
 import { trackEvent } from "../events.js";
+import { renderStockPanel } from "../ui/stockPanel.js";
 
 const CUSHION_LABELS = { 5: "Max Plush", 4: "Plush", 3: "Balanced", 2: "Firm", 1: "Minimal" };
 const RESPONSE_LABELS = { 5: "Very Snappy", 4: "Snappy", 3: "Balanced", 2: "Soft", 1: "Relaxed" };
@@ -177,6 +178,8 @@ async function init() {
       const errEl = mount.querySelector("#pdp-size-msg");
       if (errEl) errEl.hidden = true;
       document.dispatchEvent(new CustomEvent("pdp:size-change", { detail: { size: selectedSize } }));
+      const spMount = mount.querySelector("#f1-stock-mount");
+      renderStockPanel(spMount, { product, size: selectedSize });
     });
   });
 
@@ -200,6 +203,10 @@ async function init() {
     showToast(`Added ${product.name} (US ${selectedSize}) to basket.`, "ok");
     openCartDrawer();
   });
+  if (selectedSize) {
+    const spMount = mount.querySelector("#f1-stock-mount");
+    renderStockPanel(spMount, { product, size: selectedSize });
+  }
 }
 
 init();

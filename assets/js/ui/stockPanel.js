@@ -1,4 +1,66 @@
-export function renderStockPanel(container, {product,size,stores,inventory,area}){
-  container.innerHTML = `<div class="stock-panel"><h3>Stock for US ${size} near you</h3><p>Area: ${area}</p><ul>${stores.map(s=>`<li>${s.name}</li>`).join('')}</ul></div>`;
+import { rankStores } from '../engines/storeRanker.js';
+import { loadJson } from '../store.js';
+import { getSessionUser } from '../store.js';
+
+const AREAS = [
+  {name:'Jakarta Pusat', lat:-6.1754, lng:106.8272},
+  {name:'Jakarta Selatan', lat:-6.2254, lng:106.7996},
+  {name:'Depok', lat:-6.4025, lng:106.7942},
+  {name:'Bekasi', lat:-6.2383, lng:106.9756},
+  {name:'Karawang', lat:-6.3227, lng:107.3376},
+  {name:'Bandung', lat:-6.9175, lng:107.6191}
+];
+
+export async function renderStockPanel(mount, {product, size}) {
+  if(!mount) return;
+  if(!size){ mount.innerHTML = '<p class="mu">Select a size to see stock near you.</p>'; return; }
+  const storesRaw = await loadJson('./assets/js/data/stores.json');
+  const stores = storesRaw.map(s=>({...s, latLng:{lat:s.lat,lng:s.lng}}));
+  const inventory = (window.__invCache = window.__invCache || {});
+  // read from store module via global helper if available
+  let inv = {};
+  try { inv = JSON.parse(localStorage.getItem('hoka.smart.v1.inventory')||'{}'); } catch{}
+  const userArea = localStorage.getItem('hoka.area') || 'Jakarta Pusat';
+  const areaObj = AREAS.find(a=>a.name===userArea) || AREAS[0];
+
+  const ranked = rankStores({stores, userLatLng:{lat:areaObj.lat,lng:areaObj.lng}, size:String(size), inventory: inv[product.id] ? {[product.id]: inv[product.id]} : {}});
+  // normalize inventory shape for ranker: inventory[productId][storeId][size]
+  const invShaped = inv || {};
+  const ranked2 = rankStores({stores, userLatLng:{lat:areaObj.lat,lng:areaObj.lng}, size:String(size), inventory: invShaped});
+
+  mount.innerHTML = `
+    <strong>Stock for US ${size} near you</strong>
+    <div style="margin:8px 0">
+      <label>Area: <select id="sp-area">${AREAS.map(a=>`<option ${a.name===areaObj.name?'selected':''}>${a.name}</option>`).join('')}</select></label>
+      <button type="button" id="sp-geo" class="btn" style="margin-left:8px">Use my location</button>
+    </div>
+    <ul id="sp-list" style="list-style:none;padding:0">
+      ${ranked2.map((r,i)=>`
+        <li style="margin:8px 0;padding:8px;border:1px solid var(--bd)">
+          ${i===0 && r.inStock ? '<span class="badge">Best match</span>' : ''}
+          <strong>${r.store.name}</strong> — ${r.distKm.toFixed(1)} km
+          <div>Open: ${r.store.hours.open}-${r.store.hours.close}</div>
+          <div>Stock: ${r.qty===0?'Out of stock': (r.qty<=2? 'Only '+r.qty+' left':'In stock')}</div>
+          <details><summary>Why this store?</summary>
+            <div>dist ${(r.distScore*100).toFixed(0)}%</div>
+            <div>stock ${(r.stockScore*100).toFixed(0)}%</div>
+            <div>hours ${(r.hoursScore*100).toFixed(0)}%</div>
+          </details>
+          ${r.inStock ? `<button type="button" class="btn sp-reserve" data-store="${r.store.id}">Reserve</button>
+          <button type="button" class="btn sp-pickup" data-store="${r.store.id}">Pay online & pick up</button>` : ''}
+        </li>`).join('')}
+    </ul>
+  `;
+  mount.querySelector('#sp-area').addEventListener('change', (e)=>{ localStorage.setItem('hoka.area', e.target.value); renderStockPanel(mount,{product,size}); });
+  mount.querySelector('#sp-geo').addEventListener('click', ()=>{
+    if(!navigator.geolocation){ return; }
+    navigator.geolocation.getCurrentPosition((pos)=>{
+      // find nearest area by distance
+      let best=AREAS[0], bestD=Infinity;
+      for(const a of AREAS){ const d=Math.hypot(a.lat-pos.coords.latitude, a.lng-pos.coords.longitude); if(d<bestD){bestD=d;best=a;} }
+      localStorage.setItem('hoka.area', best.name);
+      renderStockPanel(mount,{product,size});
+    }, ()=>{ /* silent fallback */ });
+  });
 }
-export function initStockPanel(container, ctx){ container.dataset.ready='1'; }
+export function initStockPanel(){ /* no-op */ }
