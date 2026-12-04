@@ -19,7 +19,7 @@ export async function renderStockPanel(mount, {product, size}) {
   let inv = {}; try { inv = JSON.parse(localStorage.getItem('hoka.smart.v1.inventory')||'{}'); } catch{}
   const userArea = localStorage.getItem('hoka.area') || 'Jakarta Pusat';
   const areaObj = AREAS.find(a=>a.name===userArea) || AREAS[0];
-  const ranked = rankStores({stores, userLatLng:{lat:areaObj.lat,lng:areaObj.lng}, size:String(size), inventory: inv});
+  const ranked = rankStores({stores, userLatLng:{lat:areaObj.lat,lng:areaObj.lng}, size:String(size), inventory: (inv[product.id]||{})});
 
   mount.innerHTML = `
     <strong>Stock for US ${size} near you</strong>
