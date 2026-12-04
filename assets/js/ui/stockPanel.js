@@ -57,7 +57,7 @@ export async function renderStockPanel(mount, {product, size}) {
   mount.querySelectorAll('.sp-reserve').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const userStr=localStorage.getItem('hoka.user');
-      if(!userStr){ alert('Sign in required'); return; }
+      if(!userStr){ localStorage.setItem('hoka.pendingReserve', JSON.stringify({productId:product.id,size:size,storeId:btn.dataset.store})); if(window.openAuthModal) window.openAuthModal(); return; }
       const user=JSON.parse(userStr);
       const res=reserve({product,size,storeId:btn.dataset.store,user});
       if(!res) return;
