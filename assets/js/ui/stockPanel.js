@@ -1,5 +1,5 @@
 import { rankStores } from '../engines/storeRanker.js';
-import { loadJson } from '../store.js';
+import { loadJson, getSessionUser } from '../store.js';
 import { reserve, cancelReservation, drawQR } from './reserveFlow.js';
 
 const AREAS = [
