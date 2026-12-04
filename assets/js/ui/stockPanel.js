@@ -1,6 +1,6 @@
 import { rankStores } from '../engines/storeRanker.js';
 import { loadJson } from '../store.js';
-import { getSessionUser } from '../store.js';
+import { reserve, cancelReservation, drawQR } from './reserveFlow.js';
 
 const AREAS = [
   {name:'Jakarta Pusat', lat:-6.1754, lng:106.8272},
@@ -16,17 +16,10 @@ export async function renderStockPanel(mount, {product, size}) {
   if(!size){ mount.innerHTML = '<p class="mu">Select a size to see stock near you.</p>'; return; }
   const storesRaw = await loadJson('./assets/js/data/stores.json');
   const stores = storesRaw.map(s=>({...s, latLng:{lat:s.lat,lng:s.lng}}));
-  const inventory = (window.__invCache = window.__invCache || {});
-  // read from store module via global helper if available
-  let inv = {};
-  try { inv = JSON.parse(localStorage.getItem('hoka.smart.v1.inventory')||'{}'); } catch{}
+  let inv = {}; try { inv = JSON.parse(localStorage.getItem('hoka.smart.v1.inventory')||'{}'); } catch{}
   const userArea = localStorage.getItem('hoka.area') || 'Jakarta Pusat';
   const areaObj = AREAS.find(a=>a.name===userArea) || AREAS[0];
-
-  const ranked = rankStores({stores, userLatLng:{lat:areaObj.lat,lng:areaObj.lng}, size:String(size), inventory: inv[product.id] ? {[product.id]: inv[product.id]} : {}});
-  // normalize inventory shape for ranker: inventory[productId][storeId][size]
-  const invShaped = inv || {};
-  const ranked2 = rankStores({stores, userLatLng:{lat:areaObj.lat,lng:areaObj.lng}, size:String(size), inventory: invShaped});
+  const ranked = rankStores({stores, userLatLng:{lat:areaObj.lat,lng:areaObj.lng}, size:String(size), inventory: inv});
 
   mount.innerHTML = `
     <strong>Stock for US ${size} near you</strong>
@@ -35,7 +28,7 @@ export async function renderStockPanel(mount, {product, size}) {
       <button type="button" id="sp-geo" class="btn" style="margin-left:8px">Use my location</button>
     </div>
     <ul id="sp-list" style="list-style:none;padding:0">
-      ${ranked2.map((r,i)=>`
+      ${ranked.map((r,i)=>`
         <li style="margin:8px 0;padding:8px;border:1px solid var(--bd)">
           ${i===0 && r.inStock ? '<span class="badge">Best match</span>' : ''}
           <strong>${r.store.name}</strong> — ${r.distKm.toFixed(1)} km
@@ -53,14 +46,28 @@ export async function renderStockPanel(mount, {product, size}) {
   `;
   mount.querySelector('#sp-area').addEventListener('change', (e)=>{ localStorage.setItem('hoka.area', e.target.value); renderStockPanel(mount,{product,size}); });
   mount.querySelector('#sp-geo').addEventListener('click', ()=>{
-    if(!navigator.geolocation){ return; }
+    if(!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition((pos)=>{
-      // find nearest area by distance
       let best=AREAS[0], bestD=Infinity;
       for(const a of AREAS){ const d=Math.hypot(a.lat-pos.coords.latitude, a.lng-pos.coords.longitude); if(d<bestD){bestD=d;best=a;} }
       localStorage.setItem('hoka.area', best.name);
       renderStockPanel(mount,{product,size});
-    }, ()=>{ /* silent fallback */ });
+    }, ()=>{});
+  });
+  mount.querySelectorAll('.sp-reserve').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const userStr=localStorage.getItem('hoka.user');
+      if(!userStr){ alert('Sign in required'); return; }
+      const user=JSON.parse(userStr);
+      const res=reserve({product,size,storeId:btn.dataset.store,user});
+      if(!res) return;
+      mount.innerHTML = `<div class="box"><strong>Reserved</strong><div>${res.code}</div><canvas id="qr"></canvas><button id="sp-cancel" class="btn">Cancel</button></div>`;
+      drawQR(mount.querySelector('#qr'), res.code);
+      mount.querySelector('#sp-cancel')?.addEventListener('click', ()=>{ cancelReservation(res.code); renderStockPanel(mount,{product,size}); });
+    });
+  });
+  mount.querySelectorAll('.sp-pickup').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ localStorage.setItem('hoka.pickupStore', btn.dataset.store); window.location.href='/checkout.html'; });
   });
 }
-export function initStockPanel(){ /* no-op */ }
+export function initStockPanel(){}
