@@ -1,4 +1,4 @@
-import qrcode from "../vendor/qrcode.js";
+import qrcode from "../../vendor/qrcode.js";
 
 /**
  * Generates a boolean 2D QR module matrix for any payload string.

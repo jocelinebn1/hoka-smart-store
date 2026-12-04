@@ -1,5 +1,7 @@
 import { ensureSeeded, getSessionUser, readKey, writeKey, subscribe } from "./store.js";
 import { iconSvg } from "./ui/icons.js";
+import { mountDemoPanel } from "./ui/demoPanel.js";
+import { openCartDrawer } from "./ui/cartDrawer.js";
 
 export function formatIdr(amount) {
   return "Rp " + Math.round(Number(amount) || 0).toLocaleString("id-ID");
@@ -48,14 +50,14 @@ function renderShellHeader(config, activePath) {
   const userPts = user ? (pointsMap[user.id]?.balance ?? 0) : 0;
 
   const navItems = [
-    { href: "shop.html?tag=new", label: "New" },
-    { href: "shop.html?gender=women", label: "Women" },
-    { href: "shop.html?gender=men", label: "Men" },
-    { href: "shop.html?gender=kids", label: "Kids" },
-    { href: "shop.html?type=apparel", label: "Apparel" },
-    { href: "shop.html?sale=1", label: "Sale" },
-    { href: "finder.html", label: "Shoe Finder" },
-    { href: "stores.html", label: "Stores" }
+    { href: "/shop?tag=new", label: "New" },
+    { href: "/shop?gender=women", label: "Women" },
+    { href: "/shop?gender=men", label: "Men" },
+    { href: "/shop?gender=kids", label: "Kids" },
+    { href: "/shop?type=apparel", label: "Apparel" },
+    { href: "/shop?sale=1", label: "Sale" },
+    { href: "/finder", label: "Shoe Finder" },
+    { href: "/stores", label: "Stores" }
   ];
 
   const headerHost = document.getElementById("site-chrome-top");
@@ -71,17 +73,18 @@ function renderShellHeader(config, activePath) {
     </div>
     <div class="promo-bar">
       <span>${escapeHtml(config.promo?.badge || "Year-End Sale")}</span>
-      <a href="shop.html?sale=1">${escapeHtml(config.promo?.cta || "Shop Now")}</a>
+      <a href="/shop?sale=1">${escapeHtml(config.promo?.cta || "Shop Now")}</a>
     </div>
     <header class="site-header">
       <div class="header-inner">
-        <a class="logo" href="index.html" aria-label="HOKA Indonesia Smart Store Home">HOKA</a>
+        <a class="logo" href="/" aria-label="HOKA Indonesia Smart Store Home">HOKA</a>
         <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">
           ${iconSvg("menu", 18)} <span class="sr-only">Menu</span>
         </button>
         <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
           ${navItems.map((n) => {
-            const current = activePath && n.href.startsWith(activePath) ? 'aria-current="page"' : "";
+            const slug = activePath ? "/" + activePath.replace(/\.html$/, "") : "";
+            const current = slug && n.href.startsWith(slug) ? 'aria-current="page"' : "";
             return `<a href="${n.href}" ${current}>${escapeHtml(n.label)}</a>`;
           }).join("")}
         </nav>
@@ -94,11 +97,11 @@ function renderShellHeader(config, activePath) {
           <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
             ${iconSvg("moon", 15)} <span class="sr-only">Theme</span>
           </button>
-          ${user ? `<a class="points-pill" href="rewards.html" id="header-points-pill" title="Smart Store Rewards">${iconSvg("sparkle", 12)} <span id="header-points-val">${userPts}</span> pts</a>` : ""}
-          <a class="icon-btn" href="account.html" id="header-account-link">
+          ${user ? `<a class="points-pill" href="/rewards" id="header-points-pill" title="Smart Store Rewards">${iconSvg("sparkle", 12)} <span id="header-points-val">${userPts}</span> pts</a>` : ""}
+          <a class="icon-btn" href="/account" id="header-account-link">
             ${iconSvg("user", 15)} <span>${user ? escapeHtml(user.name.split(" ")[0]) : "Sign in"}</span>
           </a>
-          <a class="icon-btn" href="cart.html" id="header-cart-link" aria-label="Shopping cart with ${cartCount} items">
+          <a class="icon-btn" href="/cart" id="header-cart-link" aria-label="Shopping cart with ${cartCount} items">
             ${iconSvg("cart", 15)} <span class="badge-count" id="header-cart-count">${cartCount}</span>
           </a>
         </div>
@@ -130,9 +133,9 @@ function renderShellHeader(config, activePath) {
     e.preventDefault();
     const val = document.getElementById("header-search-input")?.value.trim();
     if (val) {
-      window.location.href = `shop.html?q=${encodeURIComponent(val)}`;
+      window.location.href = `/shop?q=${encodeURIComponent(val)}`;
     } else {
-      window.location.href = "shop.html";
+      window.location.href = "/shop";
     }
   });
 
@@ -143,7 +146,7 @@ function renderShellHeader(config, activePath) {
       rec.onresult = (ev) => {
         const transcript = ev.results?.[0]?.[0]?.transcript || "";
         if (transcript) {
-          window.location.href = `shop.html?q=${encodeURIComponent(transcript)}`;
+          window.location.href = `/shop?q=${encodeURIComponent(transcript)}`;
         }
       };
       rec.start();
@@ -160,36 +163,36 @@ function renderShellFooter(config) {
         <div>
           <h3>Shop</h3>
           <ul>
-            <li><a href="shop.html?category=road">Road Running</a></li>
-            <li><a href="shop.html?category=trail">Trail Running</a></li>
-            <li><a href="shop.html?category=gym">Gym &amp; Training</a></li>
-            <li><a href="shop.html?category=walking">Walking &amp; Recovery</a></li>
-            <li><a href="finder.html">Shoe Finder Quiz</a></li>
+            <li><a href="/shop?category=road">Road Running</a></li>
+            <li><a href="/shop?category=trail">Trail Running</a></li>
+            <li><a href="/shop?category=gym">Gym &amp; Training</a></li>
+            <li><a href="/shop?category=walking">Walking &amp; Recovery</a></li>
+            <li><a href="/finder">Shoe Finder Quiz</a></li>
           </ul>
         </div>
         <div>
           <h3>Smart Features</h3>
           <ul>
-            <li><a href="product.html?id=clifton-11">Find Nearby Stock (F1)</a></li>
-            <li><a href="rewards.html">Reviews &amp; Rewards (F2)</a></li>
-            <li><a href="account.html">Running Profile (F4)</a></li>
-            <li><a href="compare.html?ids=bondi-9,clifton-11">Compare Shoes (F5)</a></li>
+            <li><a href="/product?id=clifton-11">Find Nearby Stock (F1)</a></li>
+            <li><a href="/rewards">Reviews &amp; Rewards (F2)</a></li>
+            <li><a href="/account">Running Profile (F4)</a></li>
+            <li><a href="/compare?ids=bondi-9,clifton-11">Compare Shoes (F5)</a></li>
           </ul>
         </div>
         <div>
           <h3>Customer Care</h3>
           <ul>
-            <li><a href="help.html">Help &amp; Policies</a></li>
-            <li><a href="help.html#returns">30-Day Trial Guarantee</a></li>
-            <li><a href="help.html#sizing">Sizing Guide</a></li>
-            <li><a href="stores.html">Store Locator</a></li>
+            <li><a href="/help">Help &amp; Policies</a></li>
+            <li><a href="/help#returns">30-Day Trial Guarantee</a></li>
+            <li><a href="/help#sizing">Sizing Guide</a></li>
+            <li><a href="/stores">Store Locator</a></li>
           </ul>
         </div>
         <div>
           <h3>Prototype Info</h3>
           <ul>
-            <li><a href="account.html">Account &amp; Demo Personas</a></li>
-            <li><a href="admin.html">Admin Demo Console</a></li>
+            <li><a href="/account">Account &amp; Demo Personas</a></li>
+            <li><a href="/admin">Admin Demo Console</a></li>
           </ul>
         </div>
       </div>
@@ -234,6 +237,16 @@ export async function initApp(activePath = "") {
   subscribe("cart", () => renderShellHeader(config, activePath));
   subscribe("session", () => renderShellHeader(config, activePath));
   subscribe("points", () => renderShellHeader(config, activePath));
+
+  try { mountDemoPanel(); } catch (err) { console.warn("Demo panel init:", err); }
+
+  document.addEventListener("click", (e) => {
+    const cartLink = e.target.closest("#header-cart-link");
+    if (cartLink && !activePath.includes("cart.html") && !activePath.includes("checkout.html")) {
+      e.preventDefault();
+      openCartDrawer();
+    }
+  });
 
   return { config };
 }
