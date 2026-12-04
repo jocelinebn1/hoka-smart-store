@@ -4,7 +4,7 @@
 | Phase | Status |
 |---|---|
 | 0 scaffold | verified |
-| 1 baseline commerce | built-unverified |
+| 1 baseline commerce | verified |
 | 2 engines | not started |
 | 3 F4/F1 | not started |
 | 4 F2 | not started |
