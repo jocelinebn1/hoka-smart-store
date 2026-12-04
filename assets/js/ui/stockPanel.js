@@ -24,23 +24,23 @@ export async function renderStockPanel(mount, {product, size}) {
   mount.innerHTML = `
     <strong>Stock for US ${size} near you</strong>
     <div style="margin:8px 0">
-      <label>Area: <select id="sp-area">${AREAS.map(a=>`<option ${a.name===areaObj.name?'selected':''}>${a.name}</option>`).join('')}</select></label>
-      <button type="button" id="sp-geo" class="btn" style="margin-left:8px">Use my location</button>
+      <label>Area: <select id="sp-area" data-testid="area-select">${AREAS.map(a=>`<option ${a.name===areaObj.name?'selected':''}>${a.name}</option>`).join('')}</select></label>
+      <button type="button" id="sp-geo" class="btn" data-testid="geo-btn" style="margin-left:8px">Use my location</button>
     </div>
     <ul id="sp-list" style="list-style:none;padding:0">
       ${ranked.map((r,i)=>`
-        <li style="margin:8px 0;padding:8px;border:1px solid var(--bd)">
-          ${i===0 && r.inStock ? '<span class="badge">Best match</span>' : ''}
+        <li data-testid="store-row" data-score="${r.score}" style="margin:8px 0;padding:8px;border:1px solid var(--bd)">
+          ${i===0 && r.inStock ? '<span class="badge" data-testid="best-match">Best match</span>' : ''}
           <strong>${r.store.name}</strong> — ${r.distKm.toFixed(1)} km
           <div>Open: ${r.store.hours.open}-${r.store.hours.close}</div>
-          <div>Stock: ${r.qty===0?'Out of stock': (r.qty<=2? 'Only '+r.qty+' left':'In stock')}</div>
+          <div data-testid="stock-badge">Stock: ${r.qty===0?'Out of stock': (r.qty<=2? 'Only '+r.qty+' left':'In stock')}</div>
           <details><summary>Why this store?</summary>
             <div>dist ${(r.distScore*100).toFixed(0)}%</div>
             <div>stock ${(r.stockScore*100).toFixed(0)}%</div>
             <div>hours ${(r.hoursScore*100).toFixed(0)}%</div>
           </details>
-          ${r.inStock ? `<button type="button" class="btn sp-reserve" data-store="${r.store.id}">Reserve</button>
-          <button type="button" class="btn sp-pickup" data-store="${r.store.id}">Pay online & pick up</button>` : ''}
+          ${r.inStock ? `<button type="button" class="btn sp-reserve" data-testid="reserve-btn" data-store="${r.store.id}">Reserve</button>
+          <button type="button" class="btn sp-pickup" data-testid="pickup-btn" data-store="${r.store.id}">Pay online & pick up</button>` : ''}
         </li>`).join('')}
     </ul>
   `;

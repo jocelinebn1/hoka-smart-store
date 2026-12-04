@@ -1,9 +1,26 @@
 import { chromium } from 'playwright';
-const browser=await chromium.launch();
-const page=await browser.newPage({viewport:{width:1440,height:900}});
-const errs=[]; page.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
-await page.goto('http://localhost:4173/product.html?id=p-clifton-10');
-await page.waitForTimeout(500);
-console.log('errors',errs.length);
-await browser.close();
-process.exit(errs.length?1:0);
+const BASE = process.env.BASE || 'http://localhost:4173';
+const results = [];
+const check = async (id, fn) => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+  page.on('pageerror', e => errors.push(String(e)));
+  try { await fn(page, ctx); if (errors.length) throw new Error('console errors: ' + errors[0]); results.push([id, 'PASS']); }
+  catch (e) { results.push([id, 'FAIL: ' + e.message.split('\n')[0]]); }
+  await browser.close();
+};
+await check('F1-A1', async (page) => {
+  await page.goto(BASE + '/product.html?id=clifton-11');
+  await page.locator('.size-btn', { hasText: '8.5' }).first().click();
+  await page.waitForTimeout(500);
+  const rows = await page.locator('[data-testid="store-row"]').count();
+  if (rows < 3) throw new Error('only ' + rows + ' rows');
+  const scores = await page.locator('[data-testid="store-row"]:has([data-testid="reserve-btn"])').evaluateAll(els => els.map(e => Number(e.dataset.score)));
+  for (let i = 1; i < scores.length; i++) if (scores[i] > scores[i-1]) throw new Error('not sorted');
+  if (!await page.locator('[data-testid="best-match"]').count()) throw new Error('no best-match');
+});
+console.log(results.map(r=>r.join(' ')).join('\n'));
+process.exit(results.some(r=>r[1].startsWith('FAIL'))?1:0);

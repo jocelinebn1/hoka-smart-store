@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const browser=await chromium.launch();
+const page=await browser.newPage();
+await page.goto('http://localhost:4173/product.html?id=clifton-11');
+await page.locator('.size-btn', {hasText:'9'}).first().click();
+await page.waitForTimeout(1000);
+console.log('best-match count:', await page.locator('[data-testid="best-match"]').count());
+console.log('store rows:', await page.locator('[data-testid="store-row"]').count());
+const html = await page.locator('#f1-stock-mount').innerHTML();
+console.log('mount html:', html.slice(0,300));
+await browser.close();
