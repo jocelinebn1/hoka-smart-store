@@ -5,7 +5,7 @@
 |---|---|
 | 0 scaffold | verified |
 | 1 baseline commerce | verified |
-| 2 engines | not started |
+| 2 engines | verified |
 | 3 F4/F1 | not started |
 | 4 F2 | not started |
 | 5 F3 chatbot | not started |
