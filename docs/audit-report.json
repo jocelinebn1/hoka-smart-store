@@ -1,0 +1,72 @@
+[
+  {
+    "page": "index.html",
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "page": "shop.html",
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "page": "product.html?id=p-clifton-10",
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "page": "compare.html",
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "page": "finder.html",
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "page": "cart.html",
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "page": "checkout.html",
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "page": "order.html",
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "page": "account.html",
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "page": "rewards.html",
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "page": "stores.html",
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "page": "help.html",
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "page": "admin.html",
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "page": "404.html",
+    "consoleErrors": [],
+    "failedRequests": []
+  }
+]
